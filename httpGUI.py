@@ -718,7 +718,7 @@ class InstallerGUI:
 		self.allSubModConfigs = None # type: List[installConfiguration.SubModConfig]
 		self.idToSubMod = None # type: Dict[int, installConfiguration.SubModConfig]
 		self.initCompleted = False # type: bool # true if config loaded/init finished, false otherwise
-		self.initException = None # type: Optional[Exception] # None if no error, else is the exception that occured during init
+		self.initException = None # type: Optional[Exception] # None if no error, else is the exception that occurred during init
 		self.initTraceback = '' #type: str
 
 		self.messageBuffer = []
