@@ -2,38 +2,39 @@
 name = "seventh_mod_loader"
 version = "0.1.0"
 authors = ["drojf"]
-edition = "2018"
+edition = "2024"
 
 [dependencies]
 xz2 = "0.1"
-tar = "0.4.36"
+tar = "0.4.*"
 progress-streams = "*"
-regex = "1.5.5"
+regex = "1.5.*"
 backtrace = "*"
-clap = "3.2.22"
+# clap = { version = "4.6.10", features = ["cargo"] }
+clap = "4.6.10"
 open = "1"
-os_info = { version = "2.0.6", default-features = false }
-fs2 = "0.4.3"
+os_info = { version = "2.0.*", default-features = false }
+fs2 = "0.4.*"
 tempfile = "3"
 path-clean = "0.1"
-wry = "0.23.4"
+wry = "0.23.*"
 serde_json = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 anyhow = "1.0"
 png = "0.17.*"
-webbrowser = "0.8.4"
+webbrowser = "1.2.*"
 
 # imgui dependencies
 # clipboard = "0.5" # removed for now as we don't use the clipboard
 image = "0.23"
 ####### NOTE: Each time imgui version is updated, glium must be updated to match the example in the imgui-examples/Cargo.toml in imgui-rs folder #####
 glium = { version = "0.30", default-features = true }
-imgui = { version = "0.8.2"}
-imgui-glium-renderer = { version = "0.8.2"}
-imgui-winit-support = { version = "0.8.2" }
+imgui = { version = "0.8.*"}
+imgui-glium-renderer = { version = "0.8.*"}
+imgui-winit-support = { version = "0.8.*" }
 
 # Windows specific dependencies
-winapi = { version = "*", features = ["shobjidl", "shtypes"] }
+winapi = { version = "0.3.9", features = ["shobjidl", "shtypes", "wincon"] }
 widestring = "*"
 win32job = "1"
 

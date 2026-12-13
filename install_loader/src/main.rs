@@ -2,7 +2,7 @@
 
 use crate::program_instance_lock::ProgramInstanceLock;
 use crate::windows_message_box::{IconType, MessageBoxButtons, MessageBoxResult};
-use clap::{App, Arg, ArgMatches};
+use clap::{Arg, ArgAction, ArgMatches, Command};
 use std::error::Error;
 use std::path::PathBuf;
 
@@ -23,9 +23,10 @@ mod resources;
 
 fn handle_open_command(matches: &ArgMatches) -> Result<(), Box<dyn Error>> {
 	// Expect filters to be given as description1, filter1, description2, filter2
-	let filters: Vec<(&str, &str)> = match matches.values_of("filters") {
+	let filters: Vec<(&str, &str)> = match matches.get_many::<String>("filters") {
 		Some(filter_args) if filter_args.len() > 0 => filter_args
-			.collect::<Vec<&str>>()
+			.map(|v| v.as_str())
+			.collect::<Vec<_>>()
 			.chunks_exact(2)
 			.map(|chunk| (chunk[0], chunk[1]))
 			.collect(),
@@ -64,13 +65,13 @@ fn main() -> Result<(), Box<dyn Error>> {
 	let open_help_msg = r#"Sets the description and filters to use - defaults to all files.
 For example, open "text and pdf" "*.txt;*.pdf" "main c file" "main.c""#;
 
-	let matches = App::new("07th-mod Installer Loader")
+	let matches = Command::new("07th-mod Installer Loader")
 		.version(version::travis_tag())
 		.about("Loader which extracts and starts the Python-based 07th-mod Installer.")
 		.subcommand(
-			App::new("open")
+			Command::new("open")
 				.about(open_about_msg)
-				.arg(Arg::with_name("filters").help(open_help_msg).multiple(true)),
+				.arg(Arg::new("filters").help(open_help_msg).action(ArgAction::Append)),
 		)
 		.get_matches();
 
