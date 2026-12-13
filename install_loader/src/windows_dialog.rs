@@ -45,14 +45,15 @@ impl Error for UserCancelled {
 
 // Helper trait to convert HRESULT into a Result type
 trait HRESULTAsResult {
-	fn as_result(&self) -> Result<(), WinHRESULTFailed>;
+	// fn as_result(&self) -> Result<(), WinHRESULTFailed>;
 	fn into_result(self) -> Result<(), WinHRESULTFailed>;
 }
 
 impl HRESULTAsResult for HRESULT {
-	fn as_result(&self) -> Result<(), WinHRESULTFailed> {
-		(*self).into_result()
-	}
+	// Currently not used
+	// fn as_result(&self) -> Result<(), WinHRESULTFailed> {
+	// 	(*self).into_result()
+	// }
 
 	fn into_result(self) -> Result<(), WinHRESULTFailed> {
 		if !winapi::shared::winerror::SUCCEEDED(self) {
@@ -73,7 +74,7 @@ struct COMWideStringWrapper<'a> {
 }
 
 impl<'a> COMWideStringWrapper<'a> {
-	pub fn new(com: &COMWrapper) -> COMWideStringWrapper {
+	pub fn new<'b>(com: &'b COMWrapper) -> COMWideStringWrapper<'b> {
 		COMWideStringWrapper {
 			wide_string: ptr::null_mut() as LPWSTR,
 			_com: com,
@@ -157,7 +158,7 @@ struct FileDialogWrapper<'a> {
 }
 
 impl<'a> FileDialogWrapper<'a> {
-	pub fn new(com_wrapper: &COMWrapper) -> Result<FileDialogWrapper, Box<dyn Error>> {
+	pub fn new<'b>(com_wrapper: &'b COMWrapper) -> Result<FileDialogWrapper<'b>, Box<dyn Error>> {
 		let mut p_file_dialog: *mut IFileDialog = ptr::null_mut();
 
 		unsafe {

@@ -4,7 +4,7 @@ use std::error::Error;
 use std::fs::File;
 use std::io;
 use std::io::{BufRead, Write};
-use std::panic::PanicInfo;
+use std::panic::PanicHookInfo;
 
 use crate::archive_extractor;
 use crate::archive_extractor::ExtractionStatus;
@@ -56,7 +56,7 @@ fn write_string_to_file(path: &str, s: &String) -> Result<(), io::Error> {
 
 /// Generate a short, end-user readable crash message using the PanicInfo struct you receive in
 /// the panic handler hook
-fn get_short_crash_message(info: &PanicInfo) -> String {
+fn get_short_crash_message(info: &PanicHookInfo) -> String {
 	let mut expl = String::new();
 
 	expl.push_str(
@@ -240,7 +240,7 @@ Please check if any antivirus software or permission issues are stopping the ins
 /// The function will wait until the user presses "Enter" before terminating, so the user can read
 /// the error message.
 pub fn set_hook(log_filename: String) {
-	std::panic::set_hook(Box::new(move |info: &PanicInfo| {
+	std::panic::set_hook(Box::new(move |info: &PanicHookInfo| {
 		// Console window might have been hidden previously - forcibly show it so user can read it
 		windows_utilities::show_console_window();
 

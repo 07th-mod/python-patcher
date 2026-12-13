@@ -782,7 +782,7 @@ impl AppBuilder<InstallerGUI> for InstallerBuilder {
 		if self.use_temp_dir {
 				match TempDir::new() {
 				Ok(temp_dir) => {
-					let temp_path = temp_dir.path().clone().to_path_buf();
+					let temp_path = temp_dir.path().to_path_buf();
 					self.temp_dir = Some(temp_dir);
 					root = temp_path;
 				},

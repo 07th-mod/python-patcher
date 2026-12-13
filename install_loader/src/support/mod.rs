@@ -21,7 +21,6 @@ pub struct System {
 	pub imgui: Context,
 	pub platform: WinitPlatform,
 	pub renderer: Renderer,
-	pub font_size: f32,
 }
 
 pub fn init(title: &str, window_size: [f64; 2]) -> System {
@@ -88,7 +87,6 @@ pub fn init(title: &str, window_size: [f64; 2]) -> System {
 		imgui,
 		platform,
 		renderer,
-		font_size,
 	}
 }
 
